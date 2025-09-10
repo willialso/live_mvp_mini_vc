@@ -1,0 +1,32 @@
+[workspace]
+members = [
+    "contracts/options_core",
+    "contracts/price_feed", 
+    "contracts/liquidity_pool",
+    "contracts/admin",
+    "contracts/user_wallet",
+    "contracts/platform_treasury"
+]
+resolver = "2"
+
+[workspace.dependencies]
+candid = "0.9.11"
+ic-cdk = "0.11"
+ic-cdk-macros = "0.8"
+ic-cdk-timers = "0.6"
+ic-stable-structures = "0.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rust_decimal = "1.32"
+rust_decimal_macros = "1.32"
+async-trait = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+log = "0.4"
+anyhow = "1.0"
+uuid = { version = "1.0", features = ["v4", "js"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

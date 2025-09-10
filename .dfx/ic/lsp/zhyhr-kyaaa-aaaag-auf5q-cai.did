@@ -1,0 +1,77 @@
+type LiquidityPool = record {
+  total_liquidity : nat64;
+  available_liquidity : nat64;
+  utilized_liquidity : nat64;
+  utilization_rate : float64;
+  min_liquidity : nat64;
+  max_liquidity : nat64;
+  timestamp : nat64;
+  pool_address : text;
+};
+
+type LiquidityProvider = record {
+  provider_id : text;
+  user_principal : text;
+  provided_amount : nat64;
+  share_percentage : float64;
+  last_update : nat64;
+  total_provided : nat64;
+  total_withdrawn : nat64;
+};
+
+type PayoutRequest = record {
+  trade_id : text;
+  user_principal : text;
+  amount : nat64;
+  trade_amount : nat64;
+  timestamp : nat64;
+};
+
+type PayoutRecord = record {
+  id : text;
+  trade_id : text;
+  user_principal : text;
+  amount : nat64;
+  status : variant { Pending; Processing; Completed; Failed };
+  timestamp : nat64;
+  tx_hash : opt text;
+};
+
+service : {
+  // ckBTC Ledger Integration
+  "get_ckbtc_balance" : () -> (variant { Ok : nat; Err : text });
+  "transfer_ckbtc_to_pool" : (nat64) -> (variant { Ok : text; Err : text });
+  "transfer_ckbtc_from_pool" : (text, nat64) -> (variant { Ok : text; Err : text });
+  "sync_pool_with_ckbtc" : () -> (variant { Ok : text; Err : text });
+  "initialize_ckbtc_ledger" : () -> (variant { Ok : text; Err : text });
+  
+  // Platform Treasury Integration
+  "set_platform_treasury_canister" : (text) -> (variant { Ok; Err : text });
+  "get_platform_treasury_canister" : () -> (opt text) query;
+  
+  "add_liquidity" : (nat64) -> (variant { Ok : text; Err : text });
+  "remove_liquidity" : (nat64) -> (variant { Ok : text; Err : text });
+  "process_payout" : (PayoutRequest) -> (variant { Ok : text; Err : text });
+  "complete_payout" : (text, text) -> (variant { Ok; Err : text });
+  "get_pool_status" : () -> (LiquidityPool) query;
+  "get_providers" : () -> (vec LiquidityProvider) query;
+  "get_payouts" : () -> (vec PayoutRecord) query;
+  "get_payout_by_id" : (text) -> (opt PayoutRecord) query;
+  "get_user_payouts" : (text) -> (vec PayoutRecord) query;
+  "set_admin" : (text) -> (variant { Ok; Err : text });
+  "get_admin" : () -> (opt text) query;
+  "is_admin" : (text) -> (bool) query;
+  "emergency_freeze" : () -> (variant { Ok; Err : text });
+  "can_accept_trade" : (nat64) -> (variant { Ok : bool; Err : text }) query;
+  "lock_liquidity_for_trade" : (text, nat64) -> (variant { Ok : text; Err : text });
+  "release_locked_liquidity" : (text, nat64) -> (variant { Ok : text; Err : text });
+  "admin_deposit_liquidity" : (nat64, text) -> (variant { Ok : text; Err : text });
+  "admin_reset_pool" : (text) -> (variant { Ok : text; Err : text });
+  "admin_set_principal" : (text, text) -> (variant { Ok : text; Err : text });
+  "admin_set_pool_address" : (text, text) -> (variant { Ok : text; Err : text });
+  "admin_set_minimum_liquidity" : (nat64, text) -> (variant { Ok : text; Err : text });
+  
+  // Instant payout system
+  "instant_payout_to_user" : (text, nat64) -> (variant { Ok : text; Err : text });
+  "get_payout_status" : (text) -> (opt PayoutRecord) query;
+};

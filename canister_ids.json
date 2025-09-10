@@ -1,0 +1,23 @@
+{
+  "admin": {
+    "ic": "bznjq-zyaaa-aaaah-ari5a-cai"
+  },
+  "frontend": {
+    "ic": "zo3mn-4qaaa-aaaag-auf4a-cai"
+  },
+  "liquidity_pool": {
+    "ic": "zhyhr-kyaaa-aaaag-auf5q-cai"
+  },
+  "options_core": {
+    "ic": "b6mpe-uaaaa-aaaah-ari5q-cai"
+  },
+  "platform_treasury": {
+    "ic": "o5uey-rqaaa-aaaag-augca-cai"
+  },
+  "price_feed": {
+    "ic": "zazbf-haaaa-aaaag-auf5a-cai"
+  },
+  "user_wallet": {
+    "ic": "oitvv-qyaaa-aaaag-augbq-cai"
+  }
+}

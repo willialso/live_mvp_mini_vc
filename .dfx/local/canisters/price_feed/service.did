@@ -1,0 +1,111 @@
+type PriceData = record {
+  price : float64;
+  timestamp : nat64;
+  source : text;
+  volume_24h : float64;
+  high_24h : float64;
+  low_24h : float64;
+  bid : float64;
+  ask : float64;
+  confidence : float64;
+  sequence : nat64;
+  trade_id : opt text;
+};
+
+type WebSocketPriceUpdate = record {
+  price : float64;
+  timestamp : nat64;
+  source : text;
+  sequence : nat64;
+  trade_id : text;
+  size : float64;
+  side : text;
+};
+
+type PriceAuditRecord = record {
+  price : float64;
+  timestamp : nat64;
+  source : text;
+  validator_principal : text;
+  hash : text;
+  previous_hash : text;
+};
+
+type AggregatedPrice = record {
+  price : float64;
+  timestamp : nat64;
+  volatility : float64;
+  confidence : float64;
+  source : text;
+  volume_24h : float64;
+  high_24h : float64;
+  low_24h : float64;
+  trade_count : nat64;
+  last_update : nat64;
+};
+
+type CircuitBreaker = record {
+  triggered : bool;
+  last_price_update : nat64;
+  max_delay_seconds : nat64;
+  failure_count : nat32;
+  max_failures : nat32;
+};
+
+type PriceFeedConfig = record {
+  primary_source : text;
+  fallback_sources : vec text;
+  circuit_breaker_enabled : bool;
+  max_price_delay_seconds : nat64;
+  max_failures_before_trigger : nat32;
+};
+
+type ConnectionStatus = record {
+  is_connected : bool;
+  last_sequence : nat64;
+  last_update : nat64;
+  connection_health : float64;
+  uptime_seconds : nat64;
+  error_count : nat32;
+  latency_ms : nat32;
+  data_freshness_seconds : nat64;
+};
+
+type HttpResponse = record {
+  status : nat;
+  body : blob;
+  headers : vec record { text; text };
+};
+
+type TransformArgs = record {
+  response : HttpResponse;
+  context : blob;
+};
+
+type TimerStatus = record {
+  current_time : nat64;
+  max_allowed_delay : nat64;
+  desired_delay : nat64;
+  is_safe : bool;
+  time_until_overflow : nat64;
+};
+
+service : {
+  "update_price_data" : (PriceData) -> (variant { Ok; Err : text });
+  "update_live_price_from_websocket" : (WebSocketPriceUpdate) -> (variant { Ok; Err : text });
+  "trigger_circuit_breaker" : () -> (variant { Ok; Err : text });
+  "reset_circuit_breaker" : () -> (variant { Ok; Err : text });
+  "get_current_price" : () -> (variant { Ok : AggregatedPrice; Err : text }) query;
+  "get_price_history" : () -> (vec PriceData) query;
+  "get_audit_trail" : () -> (vec PriceAuditRecord) query;
+  "get_connection_status" : () -> (ConnectionStatus) query;
+  "get_circuit_breaker_status" : () -> (CircuitBreaker) query;
+  "get_price_feed_config" : () -> (PriceFeedConfig) query;
+  "calculate_volatility" : () -> (float64) query;
+  "fetch_coinbase_spot_price" : () -> (variant { Ok : float64; Err : text });
+  "transform_coinbase_response" : (TransformArgs) -> (HttpResponse) query;
+  "pause_price_feed" : () -> (variant { Ok; Err : text });
+  "resume_price_feed" : () -> (variant { Ok; Err : text });
+  "get_price_feed_status" : () -> (bool) query;
+  "get_timer_status" : () -> (TimerStatus) query;
+}; 

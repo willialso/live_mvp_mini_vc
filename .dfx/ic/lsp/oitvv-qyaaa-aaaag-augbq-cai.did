@@ -1,0 +1,16 @@
+service : {
+  "create_user_wallet" : () -> (text);
+  "get_user_wallet" : () -> (text);
+  "get_user_wallet_by_principal" : (text) -> (text);
+  "sync_ckbtc_balance" : () -> (text);
+  "update_platform_balance" : (nat64, text) -> (text);
+  "add_transaction" : (text) -> (text);
+  "get_transaction_history" : () -> (text);
+  "get_transaction_by_id" : (text) -> (text);
+  "generate_btc_deposit_address" : (text) -> (text);
+  "check_ckbtc_balance" : (text) -> (text);
+  "set_admin" : (text) -> (text);
+  "get_admin" : () -> (text);
+  "get_all_wallets" : () -> (text);
+  "get_wallet_count" : () -> (nat64);
+};

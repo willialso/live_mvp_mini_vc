@@ -1,0 +1,202 @@
+type OptionType = variant {
+    Call;
+    Put;
+};
+
+type OptionStatus = variant {
+    Active;
+    Expired;
+    Settled;
+};
+
+type TradeOutcome = variant {
+    Won;
+    Lost;
+    Pending;
+};
+
+type Option = record {
+    id : text;
+    user_id : text;
+    option_type : OptionType;
+    strike_price : float64;
+    entry_price : float64;
+    current_price : float64;
+    amount : float64;
+    expiry_time : nat64;
+    status : OptionStatus;
+    created_at : nat64;
+    is_paper_trade : bool;
+    price_source : text;
+    verification_hash : text;
+    price_verification_timestamp : nat64;
+    final_settlement_price : opt float64;
+    trade_outcome : opt TradeOutcome;
+    payout_amount : opt float64;
+    settlement_timestamp : opt nat64;
+};
+
+type TradeRequest = record {
+    option_type : OptionType;
+    strike_price : float64;
+    amount : float64;
+    expiry_time : nat64;
+    is_paper_trade : bool;
+    use_ckbtc : bool;
+};
+
+type TradeResponse = record {
+    success : bool;
+    option_id : opt text;
+    message : text;
+    premium : float64;
+    payout_multiplier : float64;
+    odds : float64;
+    is_paper_trade : bool;
+    verified_entry_price : float64;
+    price_verification_hash : text;
+    verification_timestamp : nat64;
+};
+
+type VerifiedPrice = record {
+    price : float64;
+    timestamp : nat64;
+    source : text;
+    verification_hash : text;
+    is_fresh : bool;
+    price_difference_percent : float64;
+};
+
+type VerificationStatus = record {
+    enabled : bool;
+    last_check : nat64;
+    source : text;
+    tolerance_percent : float64;
+    max_age_seconds : nat64;
+};
+
+type VerifiedTradeRequest = record {
+    trade_request : TradeRequest;
+    user_principal : text;
+    internal_price : float64;
+    request_timestamp : nat64;
+};
+
+type TradeAuditEntry = record {
+    trade_id : text;
+    user_principal : text;
+    entry_price : float64;
+    strike_price : float64;
+    expiry_time : nat64;
+    trade_direction : OptionType;
+    amount_sats : nat64;
+    timestamp_start : nat64;
+    price_source : text;
+    verification_hash : text;
+    canister_price : float64;
+    external_price : float64;
+    price_difference_percent : float64;
+    trade_status : OptionStatus;
+    final_settlement_price : opt float64;
+    trade_outcome : opt TradeOutcome;
+    payout_amount : opt float64;
+    timestamp_settlement : opt nat64;
+};
+
+type MarketData = record {
+    current_price : float64;
+    volatility : float64;
+    timestamp : nat64;
+    win_rate : float64;
+    hit_rate : float64;
+    current_streak : int32;
+    max_streak : int32;
+};
+
+type Config = record {
+    min_bet_amount : float64;
+    max_bet_amount : float64;
+    platform_fee_rate : float64;
+    paper_trading_enabled : bool;
+    max_expiry_hours : nat64;
+    min_expiry_minutes : nat64;
+    price_tolerance_percent : float64;
+    max_price_age_seconds : nat64;
+    external_price_source : text;
+    verification_enabled : bool;
+};
+
+type Metrics = record {
+    total_trades : nat64;
+    winning_trades : nat64;
+    losing_trades : nat64;
+    total_volume : float64;
+    average_payout : float64;
+    current_volatility : float64;
+    win_rate : float64;
+    hit_rate : float64;
+    current_streak : int32;
+    max_streak : int32;
+    total_verified_trades : nat64;
+    verification_failures : nat64;
+    average_price_difference_percent : float64;
+    last_verification_timestamp : nat64;
+};
+
+type PlatformAccount = record {
+    principal : text;
+    balance_sats : nat64;
+    total_deposited : nat64;
+    total_withdrawn : nat64;
+    total_trades : nat64;
+    total_winnings : nat64;
+    created_at : nat64;
+    last_activity : nat64;
+};
+
+type DepositRequest = record {
+    amount_sats : nat64;
+    source_address : text;
+};
+
+type WithdrawalRequest = record {
+    amount_sats : nat64;
+    destination_address : text;
+};
+
+service : {
+    "init" : () -> ();
+    "place_option_verified" : (VerifiedTradeRequest) -> (TradeResponse);
+    "place_option" : (TradeRequest) -> (variant { Ok : TradeResponse; Err : text });
+    "verify_price_with_external_source" : (float64, nat64) -> (variant { Ok : VerifiedPrice; Err : text });
+    "get_verification_status" : () -> (VerificationStatus) query;
+    "get_user_options" : (text) -> (vec Option) query;
+    "get_option" : (text) -> (opt Option) query;
+    "get_option_with_audit" : (text) -> (opt TradeAuditEntry) query;
+    "get_market_data" : () -> (MarketData) query;
+    "get_metrics" : () -> (Metrics) query;
+    "get_dynamic_odds" : (TradeRequest) -> (float64) query;
+    "get_dynamic_premium" : (TradeRequest) -> (float64) query;
+    "get_dynamic_payout_multiplier" : (TradeRequest) -> (float64) query;
+    "update_market_data" : (MarketData) -> (variant { Ok; Err : text });
+    "sync_live_market_data" : () -> (variant { Ok; Err : text });
+    "settle_expired_options" : () -> (variant { Ok; Err : text });
+    "settle_option_with_verified_price" : (text, float64) -> (variant { Ok : TradeOutcome; Err : text });
+    "toggle_paper_trading" : (bool) -> (variant { Ok; Err : text });
+    "update_verification_config" : (record { tolerance_percent : float64; max_age_seconds : nat64; source : text; enabled : bool }) -> (variant { Ok; Err : text });
+    "check_ckbtc_balance" : (text) -> (variant { Ok : float64; Err : text });
+    "deduct_ckbtc_balance" : (text, float64) -> (variant { Ok : bool; Err : text });
+    "add_ckbtc_balance" : (text, float64) -> (variant { Ok : bool; Err : text });
+    "set_ckbtc_balance" : (text, float64) -> (variant { Ok : bool; Err : text });
+    "create_platform_account" : () -> (variant { Ok : PlatformAccount; Err : text });
+    "get_platform_account" : () -> (variant { Ok : PlatformAccount; Err : text });
+    "deposit_to_platform" : (DepositRequest) -> (variant { Ok; Err : text });
+    "withdraw_from_platform" : (WithdrawalRequest) -> (variant { Ok; Err : text });
+    "process_instant_payout" : (text, float64) -> (variant { Ok; Err : text });
+    "generate_btc_deposit_address" : (text) -> (variant { Ok : text; Err : text });
+    "withdraw_btc" : (text, float64, text) -> (variant { Ok : text; Err : text });
+    "get_ckbtc_trading_status" : () -> (bool) query;
+    "get_trade_audit_trail" : (text) -> (vec TradeAuditEntry) query;
+    "get_user_audit_trail" : (text) -> (vec TradeAuditEntry) query;
+    "get_verification_audit_log" : (nat64, nat64) -> (vec record { timestamp : nat64; action : text; result : text; details : text }) query;
+};

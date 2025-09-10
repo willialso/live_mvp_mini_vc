@@ -1,0 +1,118 @@
+/* Transfer Authorization Popup Styles */
+.auth-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.auth-popup {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.auth-popup-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.auth-popup-header h3 {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.auth-popup-content {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.auth-popup-content p {
+  color: #ccc;
+  font-size: 16px;
+  margin: 0 0 12px 0;
+  line-height: 1.5;
+}
+
+.auth-popup-content strong {
+  color: #00d4aa;
+  font-weight: 600;
+}
+
+.auth-popup-note {
+  color: #888 !important;
+  font-size: 14px !important;
+  font-style: italic;
+}
+
+.auth-popup-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.auth-popup-cancel,
+.auth-popup-approve {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 100px;
+}
+
+.auth-popup-cancel {
+  background: #333;
+  color: #ccc;
+  border: 1px solid #555;
+}
+
+.auth-popup-cancel:hover {
+  background: #444;
+  color: #fff;
+}
+
+.auth-popup-approve {
+  background: #00d4aa;
+  color: #000;
+}
+
+.auth-popup-approve:hover {
+  background: #00b894;
+  transform: translateY(-1px);
+}
+
+.auth-popup-approve:active {
+  transform: translateY(0);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+  .auth-popup {
+    margin: 20px;
+    padding: 20px;
+  }
+  
+  .auth-popup-buttons {
+    flex-direction: column;
+  }
+  
+  .auth-popup-cancel,
+  .auth-popup-approve {
+    width: 100%;
+  }
+}

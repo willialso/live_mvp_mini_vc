@@ -1,0 +1,99 @@
+{
+  "canisters": {
+    "frontend": {
+      "frontend": {
+        "entrypoint": "frontend/build/index.html"
+      },
+      "source": [
+        "frontend/build"
+      ],
+      "type": "assets"
+    },
+    "options_core": {
+      "type": "custom",
+      "build": [
+        "cargo build --target wasm32-unknown-unknown --release -p options_core"
+      ],
+      "candid": "contracts/options_core/src/options_core.did",
+      "wasm": "target/wasm32-unknown-unknown/release/options_core.wasm"
+    },
+    "price_feed": {
+      "type": "custom",
+      "build": [
+        "cargo build --target wasm32-unknown-unknown --release -p price_feed "
+      ],
+      "candid": "contracts/price_feed/src/price_feed.did",
+      "wasm": "target/wasm32-unknown-unknown/release/price_feed.wasm"
+    },
+    "liquidity_pool": {
+      "type": "custom",
+      "build": [
+        "cargo build --target wasm32-unknown-unknown --release -p liquidity_pool "
+      ],
+      "candid": "contracts/liquidity_pool/src/liquidity_pool.did",
+      "wasm": "target/wasm32-unknown-unknown/release/liquidity_pool.wasm"
+    },
+    "admin": {
+      "type": "custom",
+      "build": [
+        "cargo build --target wasm32-unknown-unknown --release -p admin "
+      ],
+      "candid": "contracts/admin/src/admin.did",
+      "wasm": "target/wasm32-unknown-unknown/release/admin.wasm"
+    },
+    "user_wallet": {
+      "type": "custom",
+      "build": [
+        "cargo build --target wasm32-unknown-unknown --release -p user_wallet"
+      ],
+      "candid": "contracts/user_wallet/src/user_wallet.did",
+      "wasm": "target/wasm32-unknown-unknown/release/user_wallet.wasm"
+    },
+    "platform_treasury": {
+      "type": "custom",
+      "build": [
+        "cargo build --target wasm32-unknown-unknown --release -p platform_treasury"
+      ],
+      "candid": "contracts/platform_treasury/src/platform_treasury.did",
+      "wasm": "target/wasm32-unknown-unknown/release/platform_treasury.wasm"
+    }
+  },
+  "defaults": {
+    "build": {
+      "args": "",
+      "packtool": ""
+    },
+    "canister_http": {
+      "enabled": true
+    },
+    "proguard": {
+      "enabled": false
+    },
+    "rust": {
+      "args": ""
+    },
+    "vendor": {
+      "enabled": false
+    }
+  },
+  "dfx": "0.15.0",
+  "networks": {
+    "local": {
+      "bind": "127.0.0.1:8000",
+      "type": "ephemeral"
+    },
+    "playground": {
+      "providers": [
+        "https://ic0.app"
+      ],
+      "type": "persistent"
+    },
+    "ic": {
+      "providers": [
+        "https://ic0.app"
+      ],
+      "type": "persistent"
+    }
+  },
+  "version": 1
+}

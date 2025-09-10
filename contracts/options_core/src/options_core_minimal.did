@@ -1,0 +1,47 @@
+type OptionType = variant {
+    Call;
+    Put;
+};
+
+type OptionStatus = variant {
+    Active;
+    Expired;
+    Settled;
+};
+
+type TradeOutcome = variant {
+    Won;
+    Lost;
+    Pending;
+};
+
+type PlatformAccount = record {
+    principal : text;
+    balance_sats : nat64;
+    total_deposited : nat64;
+    total_withdrawn : nat64;
+    total_trades : nat64;
+    total_winnings : nat64;
+    created_at : nat64;
+    last_activity : nat64;
+};
+
+type DepositRequest = record {
+    amount_sats : nat64;
+    source_address : text;
+};
+
+type WithdrawalRequest = record {
+    amount_sats : nat64;
+    destination_address : text;
+};
+
+service : {
+    "init" : () -> ();
+    "create_platform_account" : () -> (variant { Ok : PlatformAccount; Err : text });
+    "get_platform_account" : () -> (variant { Ok : PlatformAccount; Err : text });
+    "deposit_to_platform" : (DepositRequest) -> (variant { Ok; Err : text });
+    "withdraw_from_platform" : (WithdrawalRequest) -> (variant { Ok; Err : text });
+};
+
+

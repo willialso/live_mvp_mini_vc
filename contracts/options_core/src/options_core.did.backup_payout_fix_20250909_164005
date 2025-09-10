@@ -1,0 +1,109 @@
+// NEW: Price verification type (additive)
+type PriceVerification = record {
+  frontend_price : float64;
+  backend_price : float64;
+  timestamp : nat64;
+  verified : bool;
+  difference : float64;
+};
+
+type LiquidityPool = record {
+  total_liquidity : nat64;
+  available_liquidity : nat64;
+  utilized_liquidity : nat64;
+  utilization_rate : float64;
+  min_liquidity : nat64;
+  max_liquidity : nat64;
+  timestamp : nat64;
+  pool_address : text;
+};
+
+type LiquidityProvider = record {
+  provider_id : text;
+  user_principal : text;
+  provided_amount : nat64;
+  share_percentage : float64;
+  last_update : nat64;
+  total_provided : nat64;
+  total_withdrawn : nat64;
+};
+
+type PayoutRequest = record {
+  trade_id : text;
+  user_principal : text;
+  amount : nat64;
+  trade_amount : nat64;
+  timestamp : nat64;
+};
+
+type PayoutRecord = record {
+  id : text;
+  trade_id : text;
+  user_principal : text;
+  amount : nat64;
+  status : variant { Pending; Processing; Completed; Failed };
+  timestamp : nat64;
+  tx_hash : opt text;
+};
+
+
+service : {
+  "add_liquidity" : (nat64) -> (variant { Ok : text; Err : text });
+  "remove_liquidity" : (nat64) -> (variant { Ok : text; Err : text });
+  "process_payout" : (PayoutRequest) -> (variant { Ok : text; Err : text });
+  "complete_payout" : (text, text) -> (variant { Ok; Err : text });
+  "get_pool_status" : () -> (LiquidityPool) query;
+  "get_providers" : () -> (vec LiquidityProvider) query;
+  "get_payouts" : () -> (vec PayoutRecord) query;
+  "get_payout_by_id" : (text) -> (opt PayoutRecord) query;
+  "get_user_payouts" : (text) -> (vec PayoutRecord) query;
+  "set_admin" : (text) -> (variant { Ok; Err : text });
+  "get_admin" : () -> (opt text) query;
+  "is_admin" : (text) -> (bool) query;
+  "emergency_freeze" : () -> (variant { Ok; Err : text });
+  "can_accept_trade" : (nat64) -> (variant { Ok : bool; Err : text }) query;
+  "lock_liquidity_for_trade" : (text, nat64) -> (variant { Ok : text; Err : text });
+  "release_locked_liquidity" : (text, nat64) -> (variant { Ok : text; Err : text });
+  "admin_deposit_liquidity" : (nat64, text) -> (variant { Ok : text; Err : text });
+  "admin_reset_pool" : (text) -> (variant { Ok : text; Err : text });
+  "admin_set_principal" : (text, text) -> (variant { Ok : text; Err : text });
+  "admin_set_pool_address" : (text, text) -> (variant { Ok : text; Err : text });
+  "admin_set_minimum_liquidity" : (nat64, text) -> (variant { Ok : text; Err : text });
+  
+  // Instant payout system
+  "instant_payout_to_user" : (text, nat64) -> (variant { Ok : text; Err : text });
+  "get_payout_status" : (text) -> (opt PayoutRecord) query;
+  
+  // Platform account system
+  "create_platform_account" : () -> (variant { Ok : text; Err : text });
+  "get_platform_account" : () -> (variant { Ok : text; Err : text });
+  
+  // Options trading system
+  "place_option" : (record { option_type : variant { Call; Put }; strike_price : float64; amount : float64; expiry_time : nat64; is_paper_trade : bool; use_ckbtc : bool }) -> (variant { Ok : text; Err : text });
+  "place_option_verified" : (record { trade_request : record { option_type : variant { Call; Put }; strike_price : float64; amount : float64; expiry_time : nat64; is_paper_trade : bool; use_ckbtc : bool }; user_principal : text; internal_price : float64; request_timestamp : nat64 }) -> (record { success : bool; option_id : opt text; message : text; premium : float64; payout_multiplier : float64; odds : float64; is_paper_trade : bool; verified_entry_price : float64; price_verification_hash : text; verification_timestamp : nat64 });
+  "get_user_options" : (text) -> (vec record { id : text; user_id : text; option_type : variant { Call; Put }; strike_price : float64; entry_price : float64; current_price : float64; amount : float64; expiry_time : nat64; status : variant { Active; Expired; Settled }; created_at : nat64; is_paper_trade : bool; price_source : text; verification_hash : text; final_settlement_price : opt float64; trade_outcome : opt text; payout_amount : opt float64; price_verification : opt PriceVerification }) query;
+  "get_option" : (text) -> (opt record { id : text; user_id : text; option_type : variant { Call; Put }; strike_price : float64; entry_price : float64; current_price : float64; amount : float64; expiry_time : nat64; status : variant { Active; Expired; Settled }; created_at : nat64; is_paper_trade : bool; price_source : text; verification_hash : text; final_settlement_price : opt float64; trade_outcome : opt text; payout_amount : opt float64; price_verification : opt PriceVerification }) query;
+  "settle_expired_options" : () -> (variant { Ok; Err : text });
+  "set_expiry_timer" : (text, nat64) -> (variant { Ok; Err : text });
+  
+  // New premium and profit calculation methods
+  "get_new_premium" : (nat32, nat32, float64, bool) -> (float64) query;
+  "get_new_profit" : (nat32, nat32) -> (float64) query;
+  "get_new_net_profit" : (nat32, nat32, float64, float64, bool, float64, bool) -> (float64) query;
+  
+  // ckBTC integration methods
+  "generate_btc_deposit_address" : (text) -> (variant { Ok : text; Err : text });
+  "monitor_bitcoin_deposits" : (text) -> (variant { Ok : float64; Err : text });
+  "withdraw_bitcoin" : (text, text, float64) -> (variant { Ok : text; Err : text });
+  "check_ckbtc_balance" : (text) -> (variant { Ok : float64; Err : text });
+  "deduct_ckbtc_balance" : (text, float64) -> (variant { Ok : text; Err : text });
+  "add_ckbtc_balance" : (text, float64) -> (variant { Ok : bool; Err : text });
+  "set_ckbtc_balance" : (text, float64) -> (variant { Ok : bool; Err : text });
+  "get_user_balance" : (text) -> (variant { Ok : record { user_id : text; balance : float64; ckbtc_balance : float64; last_updated : nat64 }; Err : text }) query;
+  "create_user_account" : (text) -> (variant { Ok : record { user_id : text; balance : float64; ckbtc_balance : float64; last_updated : nat64 }; Err : text });
+  "receive_ckbtc_transfer" : (text, float64, text) -> (variant { Ok : record { user_id : text; balance : float64; ckbtc_balance : float64; last_updated : nat64 }; Err : text });
+  "sync_platform_balance_with_ckbtc" : (text) -> (variant { Ok : record { user_id : text; balance : float64; ckbtc_balance : float64; last_updated : nat64 }; Err : text });
+  "deposit_to_platform" : (record { amount_sats : nat64; source_address : text }) -> (variant { Ok; Err : text });
+  "withdraw_from_platform" : (record { amount_sats : nat64; destination_address : text }) -> (variant { Ok; Err : text });
+  "transfer_all_platform_balance_to_liquidity" : () -> (variant { Ok : text; Err : text });
+};

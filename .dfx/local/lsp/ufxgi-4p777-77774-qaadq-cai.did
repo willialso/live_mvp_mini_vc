@@ -1,0 +1,85 @@
+type LiquidityPoolStatus = record {
+  total_liquidity : nat64;
+  available_liquidity : nat64;
+  utilized_liquidity : nat64;
+  utilization_rate : float64;
+  min_liquidity : nat64;
+  max_liquidity : nat64;
+  timestamp : nat64;
+  pool_address : text;
+};
+
+type TradeRequest = record {
+  user_id : text;
+  option_type : text;
+  strike_price : float64;
+  amount : float64;
+  expiry_time : nat64;
+  is_paper_trade : bool;
+  use_ckbtc : bool;
+};
+
+type OptionTrade = record {
+  id : text;
+  user_id : text;
+  option_type : text;
+  strike_price : float64;
+  amount : float64;
+  premium : float64;
+  expiry_time : nat64;
+  current_price : float64;
+  is_paper_trade : bool;
+  status : text;
+  created_at : nat64;
+  payout : opt float64;
+  payout_timestamp : opt nat64;
+};
+
+type MarketData = record {
+  current_price : float64;
+  volatility : float64;
+  last_updated : nat64;
+  price_history : vec float64;
+};
+
+type Config = record {
+  min_trade_amount : float64;
+  max_trade_amount : float64;
+  min_expiry_minutes : nat64;
+  max_expiry_hours : nat64;
+  paper_trading_enabled : bool;
+  platform_fee_rate : float64;
+};
+
+type Metrics = record {
+  total_trades : nat64;
+  winning_trades : nat64;
+  losing_trades : nat64;
+  total_volume : float64;
+  average_payout : float64;
+  win_rate : float64;
+  last_updated : nat64;
+};
+
+service : {
+  // Canister Integration Setup
+  "set_user_wallet_canister" : (text) -> (variant { Ok; Err : text });
+  "set_platform_treasury_canister" : (text) -> (variant { Ok; Err : text });
+  
+  // Core Trading Functions
+  "place_option_verified" : (TradeRequest) -> (variant { Ok : text; Err : text });
+  "execute_option" : (text) -> (variant { Ok : float64; Err : text });
+  
+  // Query Functions
+  "get_option" : (text) -> (opt OptionTrade) query;
+  "get_user_options" : (text) -> (vec OptionTrade) query;
+  "get_market_data" : () -> (MarketData) query;
+  "get_config" : () -> (Config) query;
+  "get_metrics" : () -> (Metrics) query;
+  "get_all_options" : () -> (vec OptionTrade) query;
+  
+  // Admin Functions
+  "set_admin" : (text) -> (variant { Ok; Err : text });
+  "get_admin" : () -> (opt text) query;
+  "update_market_data" : (float64, float64) -> (variant { Ok; Err : text });
+};

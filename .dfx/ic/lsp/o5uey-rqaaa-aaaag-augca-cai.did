@@ -1,0 +1,72 @@
+type PlatformTreasury = record {
+  admin_funds : nat64;
+  platform_revenue : nat64;
+  platform_expenses : nat64;
+  emergency_reserve : nat64;
+  total_processed : nat64;
+  created_at : nat64;
+  last_updated : nat64;
+};
+
+type TreasuryTransaction = record {
+  id : text;
+  transaction_type : variant { AdminDeposit; AdminWithdrawal; PlatformRevenue; PlatformExpense; EmergencyReserve; LiquidityTransfer };
+  amount : nat64;
+  timestamp : nat64;
+  tx_hash : opt text;
+  status : variant { Pending; Processing; Completed; Failed };
+  description : text;
+  admin_principal : text;
+};
+
+type AdminDepositRequest = record {
+  amount_e8s : nat64;
+  admin_secret : text;
+  description : text;
+};
+
+type AdminWithdrawalRequest = record {
+  amount_e8s : nat64;
+  destination_address : text;
+  admin_secret : text;
+  description : text;
+};
+
+type RevenueCollectionRequest = record {
+  amount_e8s : nat64;
+  source : text;
+  description : text;
+};
+
+service : {
+  // Treasury Management
+  "get_treasury_status" : () -> (PlatformTreasury);
+  "get_treasury_balance" : () -> (nat64);
+  "get_available_funds" : () -> (nat64);
+  
+  // Admin Deposit Management
+  "admin_deposit_funds" : (AdminDepositRequest) -> (variant { Ok : text; Err : text });
+  "admin_withdraw_funds" : (AdminWithdrawalRequest) -> (variant { Ok : text; Err : text });
+  
+  // Platform Revenue Management
+  "collect_platform_revenue" : (RevenueCollectionRequest) -> (variant { Ok : text; Err : text });
+  "record_platform_expense" : (nat64, text) -> (variant { Ok : text; Err : text });
+  
+  // Emergency Reserve Management
+  "add_emergency_reserve" : (nat64, text) -> (variant { Ok : text; Err : text });
+  "use_emergency_reserve" : (nat64, text, text) -> (variant { Ok : text; Err : text });
+  
+  // Transaction Management
+  "get_transaction_history" : () -> (vec TreasuryTransaction);
+  "get_transaction_by_id" : (text) -> (opt TreasuryTransaction);
+  "get_transactions_by_type" : (variant { AdminDeposit; AdminWithdrawal; PlatformRevenue; PlatformExpense; EmergencyReserve; LiquidityTransfer }) -> (vec TreasuryTransaction);
+  
+  // Admin Management
+  "set_admin" : (text) -> (variant { Ok; Err : text });
+  "set_admin_secret" : (text, text) -> (variant { Ok; Err : text });
+  "get_admin" : () -> (opt text);
+  
+  // Emergency Controls
+  "emergency_freeze" : (text) -> (variant { Ok; Err : text });
+  "emergency_reset" : (text) -> (variant { Ok; Err : text });
+};

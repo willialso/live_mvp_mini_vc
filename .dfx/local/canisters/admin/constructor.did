@@ -1,0 +1,58 @@
+type SystemHealth = variant {
+  Healthy;
+  Warning;
+  Critical;
+  Maintenance;
+};
+
+type AdminConfig = record {
+  admin_principal : principal;
+  platform_fee_rate : float64;
+  min_bet_amount : float64;
+  max_bet_amount : float64;
+  max_total_exposure : float64;
+  circuit_breaker_enabled : bool;
+  maintenance_mode : bool;
+};
+
+type SystemMetrics = record {
+  total_trades : nat64;
+  total_volume : float64;
+  active_users : nat32;
+  platform_fees : float64;
+  system_health : SystemHealth;
+  last_update : nat64;
+};
+
+type AuditLog = record {
+  action : text;
+  user : principal;
+  details : text;
+  timestamp : nat64;
+};
+
+service : {
+  "update_config" : (AdminConfig) -> (variant { Ok; Err : text });
+  "set_maintenance_mode" : (bool) -> (variant { Ok; Err : text });
+  "update_system_metrics" : (nat64, float64, nat32, float64) -> (variant { Ok; Err : text });
+  "get_admin_config" : () -> (AdminConfig) query;
+  "get_system_metrics" : () -> (SystemMetrics) query;
+  "get_audit_log" : () -> (vec AuditLog) query;
+  "is_maintenance_mode" : () -> (bool) query;
+  "is_admin" : (principal) -> (bool) query;
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

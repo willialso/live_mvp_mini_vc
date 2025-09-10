@@ -1,0 +1,1428 @@
+/* Complete Trading Interface Styles */
+.trading-interface {
+  display: flex;
+  flex-direction: column;
+  /* min-height: 100vh; REMOVED - was creating inner slider that moves chart/options below */
+  /* background: #0A0E1A; REMOVED - was causing full-length dark blue layering issues on mobile */
+  color: #FFFFFF;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Admin Console Overlay Styles */
+.admin-console-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.admin-console-container {
+  background: #1a1f2e;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 1400px;
+  max-height: 90vh;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  border: 1px solid #2d3748;
+}
+
+.admin-console-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: #2d3748;
+  border-bottom: 1px solid #4a5568;
+}
+
+.admin-console-header h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.admin-console-close {
+  background: #e53e3e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.admin-console-close:hover {
+  background: #c53030;
+}
+
+.admin-console-container .admin-console {
+  height: calc(90vh - 80px);
+  overflow-y: auto;
+}
+
+.main-content {
+  flex: 1;
+  padding: 0.75rem; /* OPTIMIZED: Reduced from 16px to 12px */
+  margin-bottom: 80px; /* Space for footer */
+  width: 100%; /* OPTIMIZED: Remove max-width constraint */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Tab Content */
+.tab-content {
+  padding: 0;
+}
+
+/* Help Content */
+.help-content {
+  padding: 1rem 0;
+}
+
+.help-section {
+  margin-bottom: 1.5rem;
+}
+
+.help-section h3 {
+  color: #FFFFFF;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.help-section p {
+  color: #9CA3AF;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+}
+
+.help-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+
+.help-section li {
+  color: #9CA3AF;
+  font-size: 0.85rem;
+  padding: 0.25rem 0;
+  padding-left: 1rem;
+  position: relative;
+}
+
+.help-section li::before {
+  content: '•';
+  color: #FBBF24;
+  position: absolute;
+  left: 0;
+}
+
+/* Liquidity Status / Mode Banner - OPTIMIZED SPACING */
+.liquidity-status {
+  /* background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%); REMOVED - was causing blue bar above toast */
+  border: 1px solid #FBBF24;
+  border-radius: 12px;
+  padding: 0.75rem 0.875rem; /* OPTIMIZED: 14px horizontal instead of 16px */
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.demo-banner {
+  /* background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%); REMOVED - was causing blue bar that covers header on mobile */
+  border: 1px solid #FBBF24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  box-shadow: 0 2px 8px rgba(251, 191, 36, 0.3);
+}
+
+.demo-banner span {
+  font-size: 1.3rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px;
+  color: #000000;
+  text-align: center;
+}
+
+.live-banner {
+  /* background: linear-gradient(135deg, #059669 0%, #10B981 100%); REMOVED - was causing blue bar that covers header on mobile */
+  border: none;
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-height: 56px;
+}
+
+.liquidity-label,
+.demo-label,
+.live-label {
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  position: relative;
+  z-index: 2;
+  margin-right: 0.5rem;
+}
+
+.liquidity-bar {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.liquidity-status-bar {
+  position: relative;
+  width: 80%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-left: 0.5rem;
+}
+
+.liquidity-progress {
+  width: 100px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.liquidity-fill,
+.demo-fill,
+.live-fill {
+  height: 100%;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 4px;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.liquidity-fill.green {
+  background: #10B981;
+}
+
+.liquidity-fill.yellow {
+  background: #FBBF24;
+}
+
+.liquidity-fill.red {
+  background: #EF4444;
+}
+
+.liquidity-fill.gray {
+  background: #6B7280;
+}
+
+.live-fill {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* CRITICAL: Trading status indicators */
+.trading-paused {
+  background: linear-gradient(135deg, #DC2626 0%, #EF4444 100%) !important;
+  border: 1px solid #DC2626 !important;
+}
+
+.degraded-fill {
+  background: linear-gradient(90deg, #FEF3C7, #FBBF24);
+}
+
+.failed-fill {
+  background: linear-gradient(90deg, #FEE2E2, #EF4444);
+}
+
+/* Chart Card */
+.chart-card {
+  background: var(--bg-card); /* PHASE 1: Professional chart card background */
+  backdrop-filter: blur(8px); /* Glassmorphic effect */
+  border: 1px solid #374151;
+  border-radius: 16px;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1; /* ADDED - Below header (1000) to prevent scrolling over header */
+}
+
+/* Demo Mode Styling */
+.chart-card.demo-mode {
+  border-color: #FBBF24;
+  /* background: #1F2937; REMOVED - consistent with main chart card */
+}
+
+.chart-card.live-mode {
+  border-color: #FBBF24;
+}
+
+/* Demo Trade Indicator */
+.demo-trade-indicator {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  background: #FBBF24;
+  color: #000;
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  z-index: 15;
+}
+
+/* Chart Timer */
+.chart-timer {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+}
+
+.chart-timer .timer-progress {
+  stroke: #FBBF24;
+}
+
+.timer-circle {
+  position: relative;
+  width: 50px;
+  height: 50px;
+}
+
+.timer-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.timer-background,
+.timer-progress {
+  fill: none;
+  stroke-width: 3;
+}
+
+.timer-background {
+  stroke: #374151;
+}
+
+.timer-progress {
+  stroke: #FBBF24;
+  stroke-linecap: round;
+}
+
+  .timer-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+    font-size: 0.9rem;
+  font-weight: 700;
+  color: #FBBF24;
+  }
+  
+/* Chart Header */
+  .chart-header {
+  margin-bottom: 0.5rem; /* REDUCED from 1rem to 0.5rem to prevent mobile slider */
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.25rem 0; /* ADDED minimal padding to reduce height */
+  z-index: 1; /* ADDED - Below header (1000) to prevent scrolling over header */
+  }
+  
+  .btc-price-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.btc-label {
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  }
+  
+  .btc-price {
+  font-size: 1.0rem; /* Reduced from 1.275rem */
+  font-weight: 700;
+  color: #FBBF24; /* Platform gold */
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-text {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-text.live {
+  color: #10B981; /* Green for Live */
+}
+
+.status-text.offline {
+  color: #EF4444; /* Red for OFFLINE */
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-dot.connected {
+  background: #10B981;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.5);
+}
+
+.status-dot.disconnected {
+  background: #EF4444;
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.5);
+}
+
+.status-text {
+  font-size: 0.8rem;
+  color: #9CA3AF;
+  font-weight: 500;
+}
+
+/* Platform Liquidity Status */
+.platform-liquidity-status {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 5;
+  /* background: rgba(17, 24, 39, 0.9); REMOVED - was causing blue outer slider that covers trade started toast and header */
+  border: 1px solid rgba(55, 65, 81, 0.5);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  color: white !important;
+}
+
+.platform-liquidity-status * {
+  color: white !important; /* Force all child elements white */
+}
+
+.liquidity-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+.liquidity-percentage {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+/* Chart Container */
+.chart-container {
+  position: relative;
+  height: 220px; /* Mobile-optimized height for professional trading interface */
+  width: 100%;
+  /* background: #111827; REMOVED - was causing dark blue layering issues on mobile */
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0 -0.25rem;
+  padding: 0; /* Remove any padding that could affect chart sizing */
+  z-index: 9; /* Below main content (10) but above chart elements (2-20) */
+}
+
+.chart-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 1rem;
+}
+
+/* Old loading-spinner class removed - using modern-spinner instead */
+
+.refresh-btn {
+  background: #3B82F6;
+  border: none;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: background-color 0.2s ease;
+}
+
+.refresh-btn:hover {
+  background: #2563EB;
+}
+
+
+
+/* Chart.js canvas styling */
+.chart-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 8px;
+}
+
+/* Price badges */
+.live-price-badge,
+.strike-price-badge {
+  position: absolute;
+  /* background: #1F2937; REMOVED - was causing dark blue layering issues on mobile */
+  border: 1px solid #374151;
+  border-radius: 6px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  transform: translateY(-50%);
+  z-index: 5;
+}
+
+.live-price-badge {
+  background: #FBBF24;
+  border-color: #FBBF24;
+  color: #000000;
+  min-width: 50px;
+  text-align: center;
+  font-size: 0.7rem;
+  padding: 0.15rem 0.25rem;
+}
+
+.strike-price-badge {
+  background: #10B981;
+  border-color: #10B981;
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  padding: 0.2rem 0.3rem;
+}
+
+/* Options Card - OPTIMIZED SPACING */
+.options-card {
+  background: var(--bg-card); /* PHASE 1: Professional options card background */
+  backdrop-filter: blur(8px); /* Glassmorphic effect */
+  border: 1px solid #374151;
+  border-radius: 16px;
+  padding: 0.75rem 1rem; /* OPTIMIZED: 12px vertical, 16px horizontal */
+  margin-bottom: 1rem;
+  z-index: 1; /* ADDED - Below header (1000) to prevent scrolling over header */
+}
+
+.options-card h2 {
+  color: #FFFFFF;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+}
+
+/* Option Rows - HORIZONTAL LAYOUT ALL SCREENS */
+.option-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  gap: 1rem;
+  min-height: 48px; /* Consistent minimum height */
+  padding: 0.25rem 0;
+}
+
+.option-label-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 80px;
+}
+
+.option-label {
+  color: #D1D5DB;
+  font-size: 1.0rem; /* Increased from 0.9rem */
+  font-weight: 600;
+  margin: 0;
+}
+
+.info-icon {
+  width: 16px;
+  height: 16px;
+  background: #374151;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: #9CA3AF;
+  font-weight: 700;
+  cursor: help;
+}
+
+/* Toggle Buttons */
+.toggle-buttons {
+  display: flex;
+  /* background: #111827; REMOVED - was causing dark blue layering issues on mobile */
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #374151;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, var(--atticus-gold), var(--atticus-gold-light)); /* CHART IMPROVEMENTS: Pure Atticus gold gradient for unselected */
+  border: 1px solid var(--atticus-gold);
+  color: #000000; /* Black text for better contrast on yellow */
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 80px;
+  border-radius: 8px; /* Rounded corners */
+}
+
+.toggle-btn.selected {
+  background: linear-gradient(135deg, #FBBF24, #F59E0B); /* Keep yellow when selected */
+  border: 2px solid #FBBF24; /* Gold border */
+  color: #000000; /* Black text */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); /* Shadow for pressed effect */
+  transform: translateY(1px); /* Pressed effect */
+}
+
+/* Override for CALL/PUT buttons - they have their own styling */
+.toggle-btn.call.selected {
+  background: linear-gradient(135deg, #059669, #10B981) !important;
+  border: 2px solid #FBBF24 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  transform: translateY(1px) !important;
+}
+
+.toggle-btn.put.selected {
+  background: linear-gradient(135deg, #DC2626, #EF4444) !important;
+  border: 2px solid #FBBF24 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  transform: translateY(1px) !important;
+}
+
+.toggle-btn:hover:not(.selected) {
+  background: linear-gradient(135deg, var(--atticus-gold-dark), var(--atticus-gold)); /* CHART IMPROVEMENTS: Darker Atticus gold on hover */
+  color: #000000;
+}
+
+/* Utility classes for toggle buttons */
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.space-x-1 > * + * {
+  margin-left: 0.25rem;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+}
+
+/* Removed redundant .font-bold - using Tailwind utility instead */
+
+/* Segment Buttons - IMPROVED LAYOUT */
+.segment-buttons {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap; /* FIXED: Allow wrapping if needed */
+  min-height: 36px; /* FIXED: Consistent container height */
+}
+
+/* REMOVED: Duplicate .segment-btn definition - using the updated one below */
+
+.segment-btn.selected {
+  background: linear-gradient(135deg, var(--violet) 0%, var(--violet-light) 100%); /* PHASE 2: Violet/fuchsia gradient for selected state */
+  border: 2px solid var(--violet-dark); /* Darker violet border for depression */
+  color: #FFFFFF; /* White text */
+  box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.7), inset 0 2px 4px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(139, 92, 246, 0.3); /* Enhanced depressed shadow with violet glow */
+  transform: translateY(1px); /* Slight depression */
+  position: relative;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8); /* ENHANCED: Stronger text shadow for selected state visibility */
+}
+
+.segment-btn.selected::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), transparent); /* PHASE 2: Enhanced highlight for violet buttons */
+  border-radius: 6px 6px 0 0;
+  pointer-events: none;
+}
+
+/* Option Type Button Colors & Shapes - RESPONSIVE SIZING */
+.call-btn, .put-btn {
+  width: 70px !important; /* Increased: 60px → 70px */
+  height: 50px !important; /* Increased: 43px → 50px */
+  font-weight: 600;
+  font-size: 0.9rem; /* Increased: 0.8rem → 0.9rem */
+  border-radius: 8px; /* More rounded corners */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); /* Add text shadow */
+}
+
+/* FIXED: Ensure other buttons have consistent sizing */
+.segment-btn {
+  width: 50px; /* Increased: 40px → 50px */
+  height: 42px; /* Increased: 36px → 42px */
+  padding: 0.3rem;
+  background: linear-gradient(135deg, var(--atticus-gold) 0%, var(--atticus-gold-light) 100%); /* CHART IMPROVEMENTS: Pure Atticus gold trade button gradient */
+  border: 1px solid var(--atticus-gold);
+  color: #FFFFFF; /* White text for better contrast on gold */
+  font-size: 0.9rem; /* Increased: 0.8rem → 0.9rem */
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px; /* Rounded corners */
+  box-shadow: 0 2px 8px rgba(251, 191, 36, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  position: relative;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6); /* ENHANCED: Stronger text shadow for better visibility */
+}
+
+.segment-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), transparent);
+  border-radius: 8px 8px 0 0;
+  pointer-events: none;
+}
+
+/* CALL/PUT Button Unselected States - Match Chart Strike Line Colors */
+.call-btn:not(.selected) {
+  background: #10B981 !important; /* Solid chart green - matches strike line */
+  border-color: #10B981 !important;
+  color: white !important;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  position: relative !important;
+}
+
+.call-btn:not(.selected)::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 50% !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent) !important;
+  border-radius: 8px 8px 0 0 !important;
+  pointer-events: none !important;
+}
+
+.put-btn:not(.selected) {
+  background: #EF4444 !important; /* Solid chart red - matches strike line */
+  border-color: #EF4444 !important;
+  color: white !important;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  position: relative !important;
+}
+
+.put-btn:not(.selected)::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 50% !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent) !important;
+  border-radius: 8px 8px 0 0 !important;
+  pointer-events: none !important;
+}
+
+/* CALL/PUT Button Selected States - Stronger Depressed Look */
+.call-btn.selected {
+  background: #10B981 !important; /* Solid chart green */
+  border: 2px solid rgba(0, 0, 0, 0.2) !important; /* Darker border for depression */
+  color: white !important;
+  box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(0, 0, 0, 0.3) !important; /* Stronger depressed shadow */
+  transform: translateY(1px) !important; /* Slight depression */
+  position: relative !important;
+}
+
+.call-btn.selected::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 50% !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), transparent) !important;
+  border-radius: 6px 6px 0 0 !important;
+  pointer-events: none !important;
+}
+
+.put-btn.selected {
+  background: #EF4444 !important; /* Solid chart red */
+  border: 2px solid rgba(0, 0, 0, 0.2) !important; /* Darker border for depression */
+  color: white !important;
+  box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(0, 0, 0, 0.3) !important; /* Stronger depressed shadow */
+  transform: translateY(1px) !important; /* Slight depression */
+  position: relative !important;
+}
+
+.put-btn.selected::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 50% !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), transparent) !important;
+  border-radius: 6px 6px 0 0 !important;
+  pointer-events: none !important;
+}
+
+.segment-btn:hover:not(.selected) {
+  background: linear-gradient(135deg, var(--atticus-gold-dark) 0%, var(--atticus-gold) 100%); /* CHART IMPROVEMENTS: Darker Atticus gold gradient on hover */
+  color: #FFFFFF; /* Keep white text */
+  box-shadow: 0 4px 12px rgba(251, 191, 36, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3); /* PHASE 2: Enhanced hover glow */
+}
+
+/* Amount Controls - NO BOX */
+.amount-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem; /* Increased gap for better spacing */
+  background: transparent; /* Remove box background */
+  border: none; /* Remove box border */
+  border-radius: 0; /* Remove box corners */
+  padding: 0.5rem; /* More padding for spacing */
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.amount-btn {
+  background: #374151;
+  border: 1px solid #FBBF24; /* Gold border */
+  border-radius: 8px; /* More rounded */
+  color: #FFFFFF;
+  font-size: 1rem;
+  font-weight: 700;
+  width: 28px; /* Reduced: 32px → 28px */
+  height: 28px; /* Reduced: 32px → 28px */
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.amount-btn:hover {
+  background: #4B5563;
+}
+
+.amount-display-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem; /* Increased gap for better spacing */
+  min-width: 80px; /* Slightly bigger for better readability */
+}
+
+.amount-display {
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  min-width: 60px;
+  padding: 0.5rem;
+}
+
+.btc-conversion {
+  font-size: 0.65rem;
+  color: #9CA3AF;
+  font-weight: 400;
+  text-align: center;
+  opacity: 0.8;
+  word-break: break-all;
+  max-width: 120px;
+}
+
+/* Payout Section - 3 Column Layout */
+.payout-section {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  /* background: #111827; REMOVED - was causing dark blue layering issues on mobile */
+  border: 1px solid #374151;
+  border-radius: 8px;
+}
+
+.payout-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.payout-label {
+  color: #9CA3AF;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.payout-value {
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* Metrics Row */
+.metrics-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #374151;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.metric-label {
+  color: #9CA3AF;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metric-value {
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* Trade Button */
+.trade-button {
+  width: 100%;
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%); /* Blue gradient */
+  border: 1px solid rgba(255, 255, 255, 0.2); /* Glassmorphic border */
+  border-radius: 12px;
+  padding: 1rem;
+  color: #FFFFFF; /* White text for blue background */
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px); /* Glassmorphic effect */
+  box-shadow: 
+    0 4px 12px rgba(59, 130, 246, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.trade-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent);
+  border-radius: 12px 12px 0 0;
+  pointer-events: none;
+}
+
+.trade-button:hover:not(.disabled):not(.executing) {
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%); /* Darker gradient on hover */
+  transform: translateY(-2px);
+  box-shadow: 
+    0 6px 20px rgba(37, 99, 235, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+
+.trade-button:active:not(.disabled):not(.executing) {
+  background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%); /* Even darker gradient when pressed */
+  transform: translateY(1px);
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.trade-button.disabled {
+  background: #374151;
+  color: #6B7280;
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+/* Insufficient Funds Warning */
+.insufficient-funds-warning {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 8px;
+  padding: 0.75rem;
+  margin-top: 1rem;
+  color: #FCA5A5;
+}
+
+.warning-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.warning-text {
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+
+
+/* Loading fallback - Modern spinner display */
+.loading-fallback {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  /* height: 100vh; REMOVED - was creating inner slider that moves chart */
+  gap: 1rem;
+}
+
+.loading-fallback .loading-text {
+  font-size: 16px;
+  color: #9CA3AF;
+  font-weight: 500;
+}
+
+/* Animations */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* UNIFIED RESPONSIVE ADJUSTMENTS - HORIZONTAL LAYOUT MAINTAINED */
+@media (max-width: 480px) {
+  .main-content {
+    padding: 0.75rem;
+  }
+  
+  .chart-card {
+    padding: 0.5rem;
+  }
+  
+  .chart-header {
+    margin-bottom: 0.125rem; /* MINIMAL margin for mobile to prevent slider */
+    padding: 0.0625rem 0; /* MINIMAL padding for mobile */
+  }
+  
+  .options-card {
+    padding: 0.75rem;
+  }
+  
+  /* FIXED: Keep horizontal layout but optimize spacing */
+  .option-row {
+    flex-direction: row; /* KEEP HORIZONTAL */
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem; /* Tighter gap for mobile */
+    min-height: 48px; /* Consistent height */
+  }
+  
+  .option-label-container {
+    min-width: 60px; /* Smaller but adequate */
+    flex-shrink: 0; /* Prevent label shrinking */
+  }
+  
+  .option-label {
+    font-size: 0.9rem; /* Increased from 0.85rem for better readability */
+  }
+  
+  .info-icon {
+    width: 14px; /* Smaller icon */
+    height: 14px;
+    font-size: 0.65rem;
+  }
+  
+  .toggle-buttons {
+    flex: 1;
+    max-width: 200px; /* Prevent excessive width */
+  }
+  
+  /* FIXED: Tighter button spacing */
+  .segment-buttons {
+    gap: 0.25rem; /* Tighter spacing */
+    justify-content: flex-end; /* Keep right-aligned */
+    flex-wrap: wrap;
+  }
+  
+  /* FIXED: Smaller buttons for mobile */
+  .segment-btn {
+    padding: 0.25rem 0.3rem;
+    font-size: 0.8rem; /* Increased: 0.7rem → 0.8rem */
+    width: 42px; /* Increased: 34px → 42px */
+    height: 38px; /* Increased: 32px → 38px */
+    font-weight: 600;
+  }
+  
+  /* FIXED: CALL/PUT buttons proportionally wider */
+  .call-btn, .put-btn {
+    width: 65px !important; /* Increased: 55px → 65px */
+    height: 45px !important; /* Increased: 38px → 45px */
+    font-size: 0.8rem !important; /* Increased: 0.7rem → 0.8rem */
+    padding: 0.25rem 0.3rem !important;
+  }
+  
+  .metrics-row {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: stretch;
+  }
+  
+  .metric-item {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  
+  /* FIXED: Amount controls stay right-aligned */
+  .amount-controls {
+    margin: 0;
+    max-width: 80px; /* Further reduced: 85px → 80px for mobile */
+  }
+  
+  .amount-display-container {
+    min-width: 60px; /* Further reduced: 65px → 60px */
+  }
+}
+
+/* EXTRA SMALL MOBILE - 375px and below */
+@media (max-width: 375px) {
+  /* Make the entire option row more compact */
+  .option-row {
+    gap: 0.25rem; /* Even tighter gap for 375px */
+    margin-bottom: 0.75rem; /* Reduce margin */
+    padding: 0.1rem 0; /* Minimal padding */
+  }
+  
+  /* Make label container smaller */
+  .option-label-container {
+    min-width: 50px; /* Smaller label container */
+    flex-shrink: 0;
+  }
+  
+  /* Make amount controls very compact */
+  .amount-controls {
+    max-width: 50px; /* Even smaller: 55px → 50px for 375px screens */
+    padding: 0.05rem; /* Minimal padding: 0.1rem → 0.05rem */
+    gap: 0.05rem; /* Minimal gap: 0.1rem → 0.05rem */
+    margin: 0; /* Remove any margins */
+  }
+  
+  .amount-display-container {
+    min-width: 95px; /* Even wider: 85px → 95px so entire BTC text fits on same row */
+    min-height: 40px; /* Keep height */
+    padding: 0.2rem 0.15rem; /* Keep padding */
+    font-size: 0.8rem; /* Keep font size */
+    margin: 0; /* Remove any margins */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.1rem; /* Keep gap */
+  }
+  
+  .amount-btn {
+    width: 20px; /* Slightly bigger: 16px → 20px */
+    height: 20px; /* Slightly bigger: 16px → 20px */
+    font-size: 0.6rem; /* Slightly bigger: 0.5rem → 0.6rem */
+    margin: 0; /* Remove any margins */
+    padding: 0; /* Remove any padding */
+  }
+  
+  /* Show BTC conversion but make it very compact */
+  .btc-conversion {
+    display: block; /* Show the BTC text */
+    font-size: 0.55rem; /* Slightly smaller: 0.6rem → 0.55rem to fit better */
+    color: #9CA3AF;
+    text-align: center;
+    line-height: 1;
+    max-width: 90px; /* Even wider: 80px → 90px so entire BTC text fits on same row */
+    word-break: break-all;
+    opacity: 0.7;
+  }
+}
+
+/* Tooltip Styling */
+.tooltip-container {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-trigger {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tooltip-popup {
+  position: absolute;
+  z-index: 999; /* REDUCED from 1000 to 999 to be below toast (1001) and prevent blue bar above toast */
+  top: -10px; /* Position above the icon */
+  left: 50%;
+  transform: translateX(-50%) translateY(-100%);
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  max-width: 180px; /* Reduced width for better fit */
+  word-wrap: break-word;
+  white-space: normal;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.tooltip-popup::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid rgba(0, 0, 0, 0.9);
+  /* Ensure arrow points down to the tooltip icon */
+  z-index: 998; /* REDUCED from 1001 to 998 to be below toast (1001) and prevent blue bar above toast */
+  pointer-events: none;
+}
+
+/* OPTION TYPE TOOLTIPS - Right positioned with left-pointing arrows */
+.option-tooltip-popup {
+  position: absolute;
+  z-index: 999; /* REDUCED from 1000 to 999 to be below toast (1001) and prevent blue bar above toast */
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%);
+  margin-left: 8px; /* Gap from icon */
+  background: #F8F9FA; /* Off-white background */
+  color: #1E3A8A; /* Dark blue text */
+  padding: 8px 16px; /* 10% higher: 6px → 8px vertical padding */
+  border-radius: 6px;
+  font-size: 0.8rem;
+  line-height: 1.3; /* Tighter line height for horizontal layout */
+  min-width: 225px; /* 10% less wide: 250px → 225px */
+  max-width: 288px; /* 10% less wide: 320px → 288px */
+  word-wrap: break-word;
+  white-space: normal;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border: 1px solid #E5E7EB; /* Light border */
+  opacity: 1; /* Always visible when rendered */
+  visibility: visible; /* Always visible when rendered */
+  pointer-events: none;
+}
+
+.option-tooltip-popup::after {
+  content: '';
+  position: absolute;
+  right: 100%; /* Arrow on left side */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-right: 6px solid #F8F9FA; /* Left-pointing arrow */
+  z-index: 998; /* REDUCED from 1001 to 998 to be below toast (1001) and prevent blue bar above toast */
+  pointer-events: none;
+}
+
+/* PAYOUT TOOLTIPS - Above positioned with down-pointing arrows (less wide & taller) */
+.payout-tooltip-popup {
+  position: absolute;
+  z-index: 999; /* REDUCED from 1000 to 999 to be below toast (1001) and prevent blue bar above toast */
+  top: -10px; /* Position above the icon */
+  left: 50%;
+  transform: translateX(-50%) translateY(-100%);
+  background: #F8F9FA; /* Off-white background */
+  color: #1E3A8A; /* Dark blue text */
+  padding: 10px 12px; /* More vertical padding, less horizontal */
+  border-radius: 6px;
+  font-size: 0.8rem;
+  line-height: 1.5; /* More line height for taller layout */
+  min-width: 160px; /* 20% less wide: 200px → 160px */
+  max-width: 200px; /* 20% less wide: 250px → 200px */
+  word-wrap: break-word;
+  white-space: normal;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border: 1px solid #E5E7EB; /* Light border */
+  opacity: 1; /* Always visible when rendered */
+  visibility: visible; /* Always visible when rendered */
+  pointer-events: none;
+}
+
+.payout-tooltip-popup::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid #F8F9FA; /* Down-pointing arrow */
+  z-index: 998; /* REDUCED from 1001 to 998 to be below toast (1001) and prevent blue bar above toast */
+  pointer-events: none;
+}
+
+.tooltip-content {
+  text-align: center;
+}
+
+/* Net Gain Display States */
+.net-gain-greyed {
+  color: #9CA3AF !important; /* Greyed out */
+  opacity: 0.7;
+}
+
+.net-gain-normal {
+  color: #FFFFFF !important; /* Normal white */
+}
+
+.net-gain-win {
+  color: #10B981 !important; /* Green for wins */
+  font-weight: 600;
+}
+
+.net-gain-red {
+  color: #EF4444 !important; /* Red */
+  font-weight: 600;
+}
+
+/* Mode Switching Overlay */
+/* .mode-switching-overlay REMOVED - was causing mobile dark blue overlay above header and footer */
+
+.mode-switching-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #FBBF24;
+  border-top: 4px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.mode-switching-text {
+  color: #FBBF24;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Button Deactivation During Mode Switch */
+.trading-interface.disabled {
+  pointer-events: none;
+  opacity: 0.4;
+  filter: grayscale(50%);
+}
+
+.trading-interface.disabled * {
+  cursor: not-allowed;
+}
+
+.trading-interface.disabled button {
+  opacity: 0.5;
+  transform: scale(0.98);
+}
+
+/* Toast Notifications - Now handled by Header component's Toaster */
+/* Removed old toast CSS - toasts now render within header's stacking context */
+
+/* Ensure sidebar doesn't overlap with trading interface */
+.main-content {
+  transition: margin-right 0.3s ease;
+}
+
+/* Animation for smooth transitions */
+.trading-interface * {
+  transition: all 0.2s ease;
+}

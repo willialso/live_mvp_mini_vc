@@ -1,0 +1,2594 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ENTERPRISE FONT HIERARCHY */
+body, input, button, select, textarea {
+  font-family: 'Inter', 'Manrope', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: 0.01em; /* Professional precision spacing */
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  /* background: #1f2937; REMOVED - was causing mobile-specific dark blue overlay that scrolls over content */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  /* background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%); REMOVED - was causing royal blue layering issues on mobile */
+  /* background: #0f172a; REMOVED - was causing highest-level blue slider that scrolls above all toasts */
+  background: var(--bg-main); /* PHASE 1: Safe dark background that won't cause layering issues */
+  color: white;
+  /* min-height: 100vh; REMOVED - was creating dual slider system */
+  overflow-x: hidden;
+  /* overflow-y: auto; REMOVED - was causing outer side scroller and mobile dark blue overlay */
+  font-weight: 400;
+  line-height: 1.5;
+  /* -webkit-overflow-scrolling: touch; REMOVED - was causing outer side scroller and mobile dark blue overlay */
+}
+
+/* CSS Variables for Professional Color Palette */
+:root {
+  --bg-main: #0F172A;
+  --bg-card: #1E293B;
+  --bg-elevated: #334155;
+  --gold: #FBBF24;
+  --green: #10B981;
+  --red: #EF4444;
+  --blue: #3B82F6;
+  --text-main: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #64748B;
+  --border: #475569;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Modern loading spinner */
+.modern-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #374151;
+  border-top: 4px solid #FDBF24;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* APP HEADER - OPTIMIZED WIDTH */
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-card); /* PHASE 1: Professional header background */
+  backdrop-filter: blur(10px); /* Glassmorphic effect */
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 0.75rem; /* OPTIMIZED: Reduced from 16px to 12px */
+  z-index: 1000; /* Reasonable z-index for mobile compatibility */
+  height: 4rem; /* Fixed height to prevent size changes */
+  /* Ensure header is always visible */
+  display: block;
+  visibility: visible;
+}
+
+/* Toast container within header - positioned above header content */
+.app-header [data-hot-toast-container] {
+  position: absolute;
+  top: 100%; /* Position below header */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1001; /* Higher than header's 1000 */
+  pointer-events: none; /* Allow clicks to pass through to content below */
+}
+
+.app-header [data-hot-toast-toast] {
+  pointer-events: auto; /* Re-enable pointer events for toast content */
+}
+
+/* PWA viewport fixes REMOVED - was causing blue layers on top and bottom covering header and footer on mobile */
+
+/* Ensure main content doesn't overlap header */
+.main-content {
+  margin-top: 4rem; /* ADDED - Account for fixed header height (4rem) to prevent content scrolling over header */
+  position: relative;
+  z-index: 10; /* Above chart elements (2-20) to fix layering issues */
+}
+
+/* Prevent body overflow */
+body {
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Ensure chart elements don't overlap modals */
+.liquidity-status,
+.price-display {
+  z-index: 1;
+  position: relative;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%; /* OPTIMIZED: Use full header width */
+  margin: 0 auto;
+  height: 100%;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+/* Header-specific logo styling */
+.app-header .logo-image {
+  height: 1.25rem !important;
+  width: auto !important;
+  display: block;
+  margin-top: 1.5rem !important; /* Position logo lower in header */
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 100%;
+}
+
+.wallet-info {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.625rem;
+  height: 100%;
+}
+
+/* Removed wallet-address styles since we no longer display the address */
+
+.wallet-balance {
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 0.625rem;
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+.wallet-balance-container {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  min-height: 32px;
+  min-width: 80px;
+  position: relative;
+  z-index: 10;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+.wallet-balance-container:hover {
+  background-color: rgba(251, 191, 36, 0.15);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(251, 191, 36, 0.2);
+}
+
+.wallet-balance-container:active {
+  transform: translateY(0);
+  background-color: rgba(251, 191, 36, 0.25);
+}
+
+.dropdown-arrow {
+  font-size: 12px;
+  opacity: 0.8;
+  color: var(--gold);
+  margin-left: 2px;
+  transition: all 0.2s ease;
+  pointer-events: none;
+}
+
+.wallet-balance-container:hover .dropdown-arrow {
+  opacity: 1;
+  transform: translateY(1px);
+}
+
+.connect-btn, .disconnect-btn {
+  padding: 0.25rem 0.5rem;
+  border: none;
+  border-radius: 0.375rem;
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  font-size: 0.625rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  height: 1.75rem;
+  line-height: 1;
+  box-shadow: none;
+  outline: none;
+}
+
+.connect-btn:hover, .disconnect-btn:hover {
+  background: var(--bg-main);
+  border-color: var(--text-secondary);
+}
+
+/* Demo Mode Badge */
+.demo-badge-header {
+  background: #F59E0B;
+  color: #000000;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.demo-badge-text {
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+
+/* MAIN TRADING INTERFACE - OPTIMIZED FOR FULL WIDTH */
+.trading-interface {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem 0.75rem;
+  padding-bottom: 5rem; /* Space for fixed footer */
+  width: 100%; /* Use full width instead of max-width constraint */
+  max-width: 100vw; /* Responsive to viewport */
+  margin: 0 auto;
+  /* margin-top: 4.25rem; REMOVED - was causing layer that moves all cards with blue space above chart */
+  /* min-height: calc(100vh - 8rem); REMOVED - was creating inner slider that moves chart and all cards */
+  /* background: var(--bg-main); REMOVED - was causing full-length dark blue layering issues on mobile */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* overflow-y: auto; REMOVED - was causing side scroller and mobile dark blue overlay */
+}
+
+/* RESPONSIVE DESIGN - OPTIMIZED FOR INDUSTRY STANDARDS */
+@media (max-width: 480px) {
+  .app-header {
+    padding: 0.5rem 0.75rem;
+    height: 4rem; /* Keep same height on mobile */
+  }
+  
+  .app-header .logo-image {
+    height: 1.25rem !important; /* Keep same logo size on mobile */
+    margin-top: 1.5rem !important; /* Position logo lower in header on mobile */
+  }
+  
+  .app-header .wallet-info {
+    font-size: 0.8125rem;
+    gap: 0.375rem;
+  }
+  
+  .connect-btn, .disconnect-btn {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.8125rem;
+  }
+  
+  .trading-interface {
+    padding: 0.5rem 0.75rem; /* OPTIMIZED: 12px sides instead of 20px */
+    padding-bottom: 4.5rem; /* Space for fixed footer on mobile */
+    gap: 0.375rem;
+    /* margin-top: 4.25rem; REMOVED - was causing layer that moves all cards with blue space above chart */
+    /* min-height: calc(100vh - 7rem); REMOVED - was creating inner slider that moves chart and all cards */
+    max-width: 94%; /* Mobile: 94% width utilization */
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .trading-interface {
+    padding: 0.75rem 1rem; /* OPTIMIZED: 16px sides for tablet */
+    gap: 0.75rem;
+    max-width: 90%; /* Tablet: 90% width utilization */
+  }
+}
+
+@media (min-width: 769px) {
+  .trading-interface {
+    padding: 1rem 1.5rem; /* Desktop: 24px sides acceptable */
+    gap: 0.75rem;
+    max-width: 80%; /* Desktop: 80% width utilization */
+  }
+}
+
+/* LIQUIDITY STATUS BAR */
+.liquidity-status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  /* background: var(--bg-card); REMOVED - was causing blue bar that covers header on mobile */
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow);
+}
+
+.liquidity-label {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.liquidity-progress {
+  flex: 1;
+  height: 0.5rem;
+  background: var(--bg-elevated);
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+
+.liquidity-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), #F59E0B);
+  border-radius: 0.25rem;
+  transition: width 0.3s ease;
+}
+
+/* CHART STYLING REMOVED - NOW CENTRALIZED IN TradingInterface.css */
+/* All chart-related styles have been moved to prevent conflicts */
+
+/* Live Price Badge */
+.live-price-badge {
+  position: absolute;
+  background: var(--gold);
+  color: var(--bg-main);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  white-space: nowrap;
+  z-index: 10;
+  transform: translateY(-50%);
+}
+
+/* Strike Price Badge */
+.strike-price-badge {
+  position: absolute;
+  background: var(--green);
+  color: var(--bg-main);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  z-index: 10;
+  transform: translateY(-50%);
+}
+
+/* Countdown Timer */
+.countdown-timer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Chart Timer - REMOVED - Now handled in TradingInterface.css */
+
+
+
+.timer-circle {
+  position: relative;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elevated);
+  border-radius: 50%;
+  border: 2px solid var(--border);
+}
+
+.timer-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.timer-background {
+  opacity: 0.3;
+}
+
+.timer-progress {
+  transition: stroke-dasharray 0.3s ease;
+}
+
+.timer-text {
+  position: relative;
+  z-index: 10;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-align: center;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* Chart header responsive styles - REMOVED - Now handled in TradingInterface.css */
+
+/* Chart Grid - REMOVED - Now handled in TradingInterface.css */
+
+.grid-line.horizontal {
+  width: 100%;
+  height: 1px;
+}
+
+.grid-line.horizontal:nth-child(1) { top: 0%; }
+.grid-line.horizontal:nth-child(2) { top: 25%; }
+.grid-line.horizontal:nth-child(3) { top: 50%; }
+.grid-line.horizontal:nth-child(4) { top: 75%; }
+.grid-line.horizontal:nth-child(5) { top: 100%; }
+
+.grid-line.vertical {
+  width: 1px;
+  height: 100%;
+}
+
+.grid-line.vertical:nth-child(6) { left: 0%; }
+.grid-line.vertical:nth-child(7) { left: 25%; }
+.grid-line.vertical:nth-child(8) { left: 50%; }
+.grid-line.vertical:nth-child(9) { left: 75%; }
+.grid-line.vertical:nth-child(10) { left: 100%; }
+
+/* SVG Price Line */
+.price-line-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.price-line {
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 0 4px rgba(255, 209, 102, 0.5));
+}
+
+
+
+.strike-price-line {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+  border-top: 2px dashed #10B981;
+  background: transparent;
+}
+
+.strike-price-label {
+  position: absolute;
+  z-index: 11;
+  pointer-events: none;
+  background: rgba(16, 185, 129, 0.9);
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transform: translateY(-50%);
+}
+
+/* COUNTDOWN TIMER */
+.countdown-timer {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 20;
+}
+
+.timer-circle {
+  position: relative;
+  width: 48px;
+  height: 48px;
+}
+
+.timer-svg {
+  width: 48px;
+  height: 48px;
+  transform: rotate(-90deg);
+}
+
+.timer-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 2;
+}
+
+.timer-progress {
+  fill: none;
+  stroke: #FFD166;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke-dasharray 1s linear;
+}
+
+.timer-number {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.trade-status-overlay {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 10;
+}
+
+.trade-timer {
+  /* background: rgba(0, 0, 0, 0.8); REMOVED - was causing black bottom slider on mobile */
+  color: var(--green);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border: 1px solid var(--green);
+  text-align: center;
+  min-width: 60px;
+}
+
+.itm-badge {
+  background: rgba(34, 197, 94, 0.9);
+  color: white;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+  min-width: 60px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.live-price-badge {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--gold);
+  color: var(--bg-main);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  transition: left 0.3s ease;
+  z-index: 10;
+}
+
+.profit-range-shade {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: 0.25rem;
+  transition: all 0.3s ease;
+}
+
+.price-range-label {
+  margin-top: 0.5rem;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.chart-header-polished {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  /* background: rgba(15, 23, 42, 0.5); REMOVED - was causing blue bar covering header */
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  height: 40px;
+  flex-shrink: 0;
+  z-index: 1; /* ADDED - Below header (1000) to prevent scrolling over header */
+}
+
+.price-display {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.price-label {
+  font-size: 0.625rem;
+  font-weight: 500;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.25px;
+  line-height: 1;
+}
+
+.price-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fbbf24;
+  line-height: 1;
+}
+
+.timer-badge {
+  background: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  font-size: 0.625rem;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+/* TRADE OPTIONS CARD */
+.options-card {
+  /* background: var(--bg-card); REMOVED - was causing top blue bar layer that covers everything */
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  z-index: 1; /* ADDED - Below header (1000) to prevent scrolling over header */
+}
+
+.option-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.option-row:last-child {
+  border-bottom: none;
+}
+
+.option-row:nth-last-child(2) {
+  border-bottom: none;
+}
+
+.option-label-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.option-label {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Mobile responsive trade options */
+@media (max-width: 480px) {
+  .options-card {
+    padding: 0.75rem;
+    gap: 0.5rem;
+  }
+  
+  .option-row {
+    padding: 0.5rem 0;
+  }
+  
+  .option-label {
+    font-size: 0.8125rem;
+  }
+}
+
+/* TOGGLE BUTTONS (Type Selection) */
+.toggle-buttons {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  min-width: 200px;
+}
+
+.toggle-btn {
+  width: 80px;
+  padding: 0.75rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.toggle-btn.call {
+  border-color: var(--green);
+}
+
+.toggle-btn.put {
+  border-color: var(--red);
+}
+
+.toggle-btn.selected {
+  background: var(--green);
+  color: var(--text-main);
+  border-color: var(--green);
+}
+
+.toggle-btn.call.selected {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.toggle-btn.put.selected {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.toggle-btn:hover:not(.selected) {
+  background: var(--bg-main);
+  border-color: var(--text-secondary);
+}
+
+/* SEGMENT BUTTONS (Price Range & Expiry) - REMOVED CONFLICTING RULES */
+/* Button styling now controlled by TradingInterface.css for consistency */
+
+
+
+/* PAYOUT CONTROLS */
+.payout-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: flex-end;
+  min-width: 200px;
+}
+
+.payout-box {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  font-size: 0.875rem;
+  font-weight: 600;
+  min-width: 80px;
+  text-align: center;
+}
+
+/* TRADE METRICS */
+.metrics-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--border);
+  margin-top: 0;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  flex: 1;
+}
+
+.metric-label {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metric-value {
+  color: var(--text-main);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+
+
+
+
+
+
+.amount-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  min-width: 200px;
+}
+
+.amount-input {
+  width: 5rem;
+  font-size: 1rem;
+  text-align: center;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  font-weight: 600;
+  padding: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.amount-input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.amount-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.25rem;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  font-weight: 600;
+}
+
+.amount-btn:hover:not(:disabled) {
+  background: var(--blue);
+  color: var(--text-main);
+  border-color: var(--blue);
+}
+
+.amount-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.amount-hint {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: center;
+  margin-top: 0.25rem;
+}
+
+/* BET AMOUNT SECTION */
+.amount-row {
+  display: flex; 
+  align-items: center; 
+  gap: 12px;
+  margin-bottom: 8px;
+  width: 100%;
+  justify-content: center;
+}
+
+.amount-input {
+  width: 80px;
+  font-size: 1.2em;
+  text-align: center;
+  border-radius: 12px;
+  border: 2px solid var(--inactive);
+  margin: 0 12px;
+  /* background: rgba(40,27,61,0.70); REMOVED - was causing blue outer slider that covers trade started toast and header */
+  color: var(--text-main);
+  font-weight: 600;
+  padding: 8px;
+  box-shadow: var(--shadow);
+}
+
+.amount-input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(53,102,255,0.1);
+}
+
+.amount-stepper {
+  width: 40px;
+  height: 40px;
+  font-size: 1.5em; 
+  border: none; 
+  background: var(--inactive); 
+  color: var(--blue); 
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow);
+  transition: all 0.15s;
+}
+
+.amount-stepper:hover {
+  background: var(--blue);
+  color: var(--text-main);
+  transform: scale(1.05);
+}
+
+.amount-stepper:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.amount-hint { 
+  color: var(--text-subtle); 
+  font-size: 0.9em; 
+  margin-bottom: 8px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* COLLAPSIBLE TRADE DETAILS */
+.trade-details-collapsible {
+  margin-bottom: 0.5rem;
+}
+
+.details-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  /* background: rgba(15, 23, 42, 0.3); REMOVED - was causing blue area above chart space that slides over header */
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 0.5rem;
+  color: #e2e8f0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.details-toggle:hover {
+  /* background: rgba(15, 23, 42, 0.5); REMOVED - was causing blue outer slider that covers trade started toast and header */
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.toggle-icon {
+  font-size: 0.75rem;
+  transition: transform 0.2s ease;
+}
+
+.toggle-icon.expanded {
+  transform: rotate(180deg);
+}
+
+/* SLEEK TRADE DETAILS - NEW FORMAT */
+.trade-details-sleek {
+  /* background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.6) 100%); REMOVED - was causing mobile-specific dark blue sliding overlay */
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-top: 0.5rem;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.trade-details-sleek::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6, #3b82f6);
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.details-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  text-transform: uppercase;
+  letter-spacing: 0.25px;
+}
+
+.details-status {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.status-indicator {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.status-indicator.valid {
+  background: #22c55e;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.5);
+}
+
+.status-indicator.invalid {
+  background: #ef4444;
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.5);
+}
+
+.status-text {
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.25px;
+}
+
+.details-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  /* background: rgba(15, 23, 42, 0.3); REMOVED - was causing blue area above chart space that slides over header */
+  border-radius: 0.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  transition: all 0.2s ease;
+}
+
+.detail-item:hover {
+  /* background: rgba(15, 23, 42, 0.5); REMOVED - was causing blue outer slider that covers trade started toast and header */
+  border-color: rgba(148, 163, 184, 0.2);
+  transform: translateY(-1px);
+}
+
+.detail-icon {
+  font-size: 1rem;
+  width: 1.25rem;
+  text-align: center;
+}
+
+.detail-text {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 500;
+  flex: 1;
+}
+
+.detail-value {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.detail-value.risk {
+  color: #ef4444;
+}
+
+.detail-value.payout {
+  color: #22c55e;
+}
+
+.detail-value.odds {
+  color: #fbbf24;
+}
+
+.detail-value.expiry {
+  color: #e2e8f0;
+}
+
+/* DETAILS CARD */
+.details-card {
+  /* background: var(--bg-card); REMOVED - was causing bottom slider that moves cards again */
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border);
+}
+
+.details-header {
+  color: var(--text-main);
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 1rem 0;
+  text-align: left;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  background: var(--bg-elevated);
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+}
+
+.detail-label {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.detail-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.detail-value.fee {
+  color: var(--gold);
+}
+
+.detail-value.payout {
+  color: var(--green);
+}
+
+.detail-value.odds {
+  color: var(--blue);
+}
+
+.detail-value.expiry {
+  color: var(--text-secondary);
+}
+
+/* TRADE BUTTON - REMOVED DUPLICATE - Now handled in TradingInterface.css */
+
+
+
+/* Footer with highest z-index */
+.footer {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+
+
+
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  .trading-interface {
+    padding: 0.75rem;
+    gap: 0.75rem;
+  }
+  
+  .options-card,
+  .details-card {
+    padding: 1rem;
+  }
+  
+  .details-header {
+    font-size: 0.875rem;
+  }
+  
+  .toggle-btn,
+  .segment-btn {
+    font-size: 0.75rem;
+    padding: 0.625rem;
+  }
+  
+  .amount-input {
+    width: 4rem;
+    font-size: 0.875rem;
+    padding: 0.625rem;
+  }
+  
+  .amount-btn {
+    width: 2rem;
+    height: 2rem;
+    font-size: 1rem;
+  }
+  
+  .details-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  
+  /* trade-button responsive styles - REMOVED DUPLICATE - Now handled in TradingInterface.css */
+}
+
+@media (max-width: 480px) {
+  .trading-interface {
+    padding: 0.5rem;
+    /* height: calc(100vh - 60px); REMOVED - was causing mobile dark blue partial overlay above header/footer */
+  }
+  
+  .options-card,
+  .details-card {
+    padding: 0.75rem;
+  }
+  
+  .toggle-buttons,
+  .segment-buttons {
+    gap: 0.375rem;
+  }
+  
+  .toggle-btn,
+  .segment-btn {
+    padding: 0.5rem;
+    font-size: 0.75rem;
+  }
+  
+  .amount-controls {
+    gap: 0.5rem;
+  }
+  
+  .amount-input {
+    width: 3.5rem;
+    padding: 0.5rem;
+  }
+  
+  .amount-btn {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* TOOLTIP STYLES - REMOVED CONFLICTING STYLES */
+/* All tooltip styling now handled in TradingInterface.css for consistency */
+
+/* TAB CONTENT STYLES */
+.tab-content {
+  padding: 1rem 0;
+}
+
+.wallet-info,
+.history-info,
+.help-info {
+  padding: 1rem;
+}
+
+/* GLOBAL MODAL STYLES - UNIFIED Z-INDEX SYSTEM */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* background: rgba(0, 0, 0, 0.8); REMOVED - was causing mobile-specific dark blue sliding overlay */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999; /* REDUCED from 1002 to 999 to be below header (1000) and prevent top layer covering header */
+  padding: 1rem;
+}
+
+.modal-content {
+  background: var(--bg-card);
+  border-radius: 0.75rem;
+  box-shadow: var(--card-shadow);
+  max-height: 90vh;
+  /* overflow-y: auto; REMOVED - was creating dual slider system */
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  padding: 2rem;
+  border: 1px solid var(--border);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0 1.5rem 0;
+  margin: 0 0 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+  color: var(--text-main);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+  transition: all 0.2s ease;
+  line-height: 1;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  background: var(--bg-elevated);
+  color: var(--text-main);
+}
+
+/* Modal Body - Content Area */
+.modal-body {
+  padding: 0;
+  /* Content inside modal-body handles its own spacing */
+}
+
+/* Withdrawal Modal Specific Styles - REMOVED (unused orphaned CSS) */
+
+
+
+.wallet-card, .ckbtc-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--card-shadow);
+}
+
+/* Header wallet info - horizontal layout */
+.app-header .wallet-info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+/* Wallet popup modal - vertical layout */
+.wallet-card .wallet-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.wallet-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.75rem;
+  background: var(--bg-card);
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Wallet actions - uniform width */
+.wallet-actions {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.wallet-action-buttons {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.wallet-action-buttons button {
+  width: 100%;
+  min-height: 44px;
+}
+
+/* Industry standard label/value styling */
+.wallet-label {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.wallet-value {
+  color: var(--text-main);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.wallet-value.connected {
+  color: var(--green);
+}
+
+.wallet-value.disconnected {
+  color: var(--red);
+}
+
+
+
+.ckbtc-card h3 {
+  color: var(--text-main);
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0 0 1rem 0;
+}
+
+.ckbtc-info .info-item {
+  margin-bottom: 1rem;
+}
+
+.ckbtc-info .info-label {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.ckbtc-info .info-value {
+  color: var(--text-main);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* Mobile responsive wallet popup */
+@media (max-width: 480px) {
+  .wallet-card, .ckbtc-card {
+    padding: 1rem;
+  }
+  
+  .wallet-info > div {
+    margin-bottom: 0.75rem;
+  }
+  
+
+  
+
+}
+
+
+
+.help-info h3 {
+  color: var(--text-main);
+  margin: 1rem 0 0.5rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.help-info p {
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0.5rem 0;
+}
+
+/* TRADE HISTORY STYLES */
+.trade-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 400px;
+  /* overflow-y: auto; REMOVED - was creating dual slider system */
+}
+
+.trade-history-item {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.trade-history-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.trade-history-item.win {
+  border-left: 4px solid var(--green);
+}
+
+.trade-history-item.loss {
+  border-left: 4px solid var(--red);
+}
+
+.trade-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.trade-direction {
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.trade-direction.call {
+  background: rgba(34, 197, 94, 0.1);
+  color: var(--green);
+}
+
+.trade-direction.put {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--red);
+}
+
+.trade-result {
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.trade-result.win {
+  color: var(--green);
+}
+
+.trade-result.loss {
+  color: var(--red);
+}
+
+.trade-history-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.trade-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+}
+
+.detail-label {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.detail-value {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* Animation Classes */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.trade-interface-polished > * {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Loading States */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Error States */
+.error {
+  border-color: #ef4444 !important;
+  background: rgba(239, 68, 68, 0.1) !important;
+}
+
+/* Success States */
+.success {
+  border-color: #22c55e !important;
+  background: rgba(34, 197, 94, 0.1) !important;
+}
+
+/* Legacy styles for other components */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-main);
+  padding: 16px 24px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 1rem;
+  /* position: sticky; REMOVED - was causing blue slider above chart on mobile */
+  /* top: 0; REMOVED - was causing blue slider above chart on mobile */
+  z-index: 100;
+}
+
+.header h1 {
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin: 0;
+}
+
+.disconnect-btn {
+  border-radius: 12px;
+  background: var(--red);
+  color: var(--text-main);
+  padding: 8px 20px;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  border: none;
+  transition: background 0.12s;
+  cursor: pointer;
+}
+
+.disconnect-btn:hover {
+  background: #e63946;
+}
+
+/* LIQUIDITY BAR */
+.liquidity-container {
+  padding: 16px 24px;
+  background: var(--bg-card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 1rem;
+}
+
+.liquidity-label {
+  margin-bottom: 8px;
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.9em;
+}
+
+.liquidity-bar-outer {
+  background: var(--inactive);
+  border-radius: 8px;
+  height: 12px;
+  overflow: hidden;
+}
+
+.liquidity-bar-inner {
+  background: linear-gradient(90deg, var(--gold), var(--orange));
+  border-radius: 8px 0 0 8px;
+  height: 100%;
+  transition: width 220ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.logo-left {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* TOP ROW - MINI CHART */
+.top-row {
+  padding: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.mini-chart-container {
+  /* background: rgba(30, 41, 59, 0.5); REMOVED - was causing blue area above chart space that slides over header */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.mini-chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  /* background: rgba(15, 23, 42, 0.3); REMOVED - was causing blue area above chart space that slides over header */
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.expiry-timer-badge {
+  background: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+/* TRADE CONTROLS */
+.trade-controls {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* PROGRESS BAR */
+.progress-bar {
+  display: flex;
+  justify-content: space-between;
+  /* background: rgba(30, 41, 59, 0.5); REMOVED - was causing blue outer slider that covers trade started toast and header */
+  border-radius: 0.75rem;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.step {
+  flex: 1;
+  text-align: center;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #64748b;
+  transition: all 0.2s ease;
+}
+
+.step.active {
+  background: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+}
+
+/* DIRECTION SECTION */
+.direction-section {
+  /* background: rgba(30, 41, 59, 0.5); REMOVED - was causing blue outer slider that covers trade started toast and header */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.direction-section label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-bottom: 1rem;
+}
+
+/* RANGE SECTION */
+.range-section {
+  /* background: rgba(30, 41, 59, 0.5); REMOVED - was causing blue outer slider that covers trade started toast and header */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.range-section label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-bottom: 1rem;
+}
+
+/* ZONE STATUS ROW */
+.zone-status-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.zone-box {
+  /* background: rgba(30, 41, 59, 0.5); REMOVED - was causing blue outer slider that covers trade started toast and header */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.zone-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-bottom: 1rem;
+}
+
+.zone-values {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.zone-values div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: #e2e8f0;
+}
+
+.zone-values span {
+  font-weight: 600;
+  color: white;
+}
+
+.itm-value {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 3rem;
+}
+
+.itm-icon {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.itm-yes {
+  color: #22c55e;
+}
+
+.itm-no {
+  color: #ef4444;
+}
+
+/* EXPIRY SECTION */
+.expiry-section {
+  /* background: rgba(30, 41, 59, 0.5); REMOVED - was causing blue outer slider that covers trade started toast and header */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.expiry-section label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-bottom: 1rem;
+}
+
+/* AMOUNT SECTION */
+.amount-section {
+  /* background: rgba(30, 41, 59, 0.5); REMOVED - was causing blue outer slider that covers trade started toast and header */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.amount-section label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-bottom: 1rem;
+}
+
+.min-max-label {
+  font-size: 0.75rem;
+  color: #64748b;
+  text-align: center;
+}
+
+/* TRADE DETAILS */
+.trade-details {
+  /* background: rgba(30, 41, 59, 0.5); REMOVED - was causing blue outer slider that covers trade started toast and header */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.trade-details-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  font-size: 0.875rem;
+  color: #e2e8f0;
+}
+
+.trade-details-row:not(:last-child) {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.trade-details-row .green {
+  color: #22c55e;
+  font-weight: 600;
+}
+
+/* TRADE BUTTON */
+.trade-btn {
+  width: 100%;
+  padding: 1.25rem;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border: none;
+  border-radius: 1rem;
+  color: white;
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 1rem;
+}
+
+.trade-btn:hover:not(.disabled) {
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.trade-btn.disabled {
+  /* background: rgba(51, 65, 85, 0.5); REMOVED - was causing blue outer slider that covers trade started toast and header */
+  color: #64748b;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+} 
+
+/* METRICS ROW */
+.metrics-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  gap: 1rem;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.metric-label {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.metric-value {
+  color: var(--text-main);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Mobile responsive metrics */
+@media (max-width: 480px) {
+  .metrics-row {
+    padding: 0.5rem 0;
+    gap: 0.5rem;
+  }
+  
+  .metric-label {
+    font-size: 0.6875rem;
+  }
+  
+  .metric-value {
+    font-size: 0.875rem;
+  }
+}
+
+/* TRADE BUTTON - REMOVED DUPLICATE - Now handled in TradingInterface.css */
+
+/* trade-button disabled and responsive styles - REMOVED DUPLICATE - Now handled in TradingInterface.css */ 
+
+/* FOOTER */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  /* background: var(--bg-card); REMOVED - was causing mobile dark blue overlay */
+  border-top: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  z-index: 100;
+}
+
+.footer-tabs {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  max-width: 480px;
+  margin: 0 auto;
+  height: 100%;
+}
+
+.footer-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: var(--text-secondary);
+  text-decoration: none;
+  min-width: 4rem;
+  height: 100%;
+  min-height: 3rem;
+}
+
+.footer-tab:hover {
+  background: var(--bg-elevated);
+  color: var(--text-main);
+}
+
+.footer-tab.active {
+  color: var(--blue);
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.footer-tab-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.footer-tab-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* Mobile responsive footer */
+@media (max-width: 480px) {
+  .footer {
+    padding: 0.5rem 0.75rem;
+  }
+  
+  .footer-tab {
+    padding: 0.375rem;
+    min-width: 3.5rem;
+    min-height: 2.5rem;
+  }
+  
+  .footer-tab-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  
+  .footer-tab-label {
+    font-size: 0.6875rem;
+  }
+} 
+
+/* Smart Funding Prompt Modal */
+.funding-prompt-modal {
+  max-width: 500px;
+  width: 90%;
+}
+
+.funding-prompt-content {
+  padding: 1.5rem;
+}
+
+/* Funding Cards */
+.funding-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.card-description {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin: 0 0 1rem 0;
+  line-height: 1.4;
+}
+
+.address-display {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.875rem;
+}
+
+.address-text {
+  flex: 1;
+  font-family: 'Monaco', 'Menlo', monospace;
+  font-size: 0.8rem;
+  word-break: break-all;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+  color: var(--text-main);
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  max-width: 100%;
+  line-height: 1.4;
+}
+
+.copy-button {
+  background: var(--accent-blue);
+  color: white;
+  border: none;
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.copy-button:hover {
+  background: var(--accent-gold);
+  transform: translateY(-1px);
+}
+
+.transak-button {
+  background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-blue) 100%);
+  color: white;
+  border: none;
+  border-radius: 0.75rem;
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  margin-bottom: 0.75rem;
+}
+
+.transak-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 12px rgba(24, 178, 255, 0.4);
+}
+
+.transak-button small {
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.transak-note {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* funding-footer styling moved to scoped rules below */
+
+.help-link {
+  background: none;
+  border: none;
+  color: var(--accent-blue);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.help-link:hover {
+  color: var(--accent-gold);
+}
+
+/* Unified skip-link styling for all modals */
+.skip-link {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: color 0.2s ease;
+  margin-top: 0.5rem;
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 0.25rem 0;
+}
+
+.skip-link:hover {
+  color: var(--text-main);
+}
+
+/* Scoped funding-footer styling for both modal types */
+.funding-prompt-modal .funding-footer,
+.funding-modal .funding-footer {
+  text-align: center;
+  margin-top: 1rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Scoped skip-link styling for both modal types */
+.funding-prompt-modal .skip-link,
+.funding-modal .skip-link {
+  margin-top: 0.5rem;
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 0.25rem 0;
+}
+
+/* Mobile responsive for funding prompt */
+@media (max-width: 768px) {
+  .funding-prompt-modal {
+    width: 95%;
+    margin: 1rem;
+  }
+  
+  .funding-prompt-content {
+    padding: 1rem;
+  }
+  
+  .funding-card {
+    padding: 1rem;
+  }
+  
+  .card-description {
+    font-size: 0.8rem;
+  }
+  
+  .address-display {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .copy-button {
+    width: 100%;
+  }
+  
+  .transak-button {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+  }
+  
+  .transak-note {
+    font-size: 0.8rem;
+  }
+} 
+
+/* Demo Toggle Component */
+.demo-toggle-container {
+  display: flex;
+  align-items: center;
+}
+
+.demo-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.25rem;
+}
+
+.toggle-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 0 0.5rem;
+}
+
+.toggle-switch {
+  position: relative;
+  width: 3rem;
+  height: 1.5rem;
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  padding: 0.125rem;
+}
+
+.toggle-switch:hover {
+  background: var(--bg-elevated);
+}
+
+.toggle-slider {
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--gold);
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+  transform: translateX(0);
+}
+
+.toggle-switch:hover .toggle-slider {
+  transform: translateX(1.25rem);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .demo-toggle {
+    gap: 0.25rem;
+    padding: 0.125rem;
+  }
+  
+  .toggle-label {
+    font-size: 0.625rem;
+    padding: 0 0.25rem;
+  }
+  
+  .toggle-switch {
+    width: 2.5rem;
+    height: 1.25rem;
+  }
+  
+  .toggle-slider {
+    width: 1rem;
+    height: 1rem;
+  }
+} 
+
+/* Trade Active Overlay - REMOVED - was blocking all interactions */
+/* This CSS was causing an invisible overlay that blocked trade button clicks */
+/* The overlay functionality is not currently used in the codebase */
+
+.trade-active-content {
+  /* background: var(--bg-card); REMOVED - was causing blue space covering trade started toast */
+  border-radius: 16px;
+  padding: 2rem;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+
+.trade-active-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.trade-active-countdown {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.trade-active-status {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.trade-active-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.trade-active-info span {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Trade active navigation disabling - REMOVED - not currently used */
+/* This CSS was related to the removed trade-active-overlay */
+
+/* Trade button states - REMOVED DUPLICATE - Now handled in TradingInterface.css */
+
+/* Enhanced timer styling for active trades */
+.chart-timer.active {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Trade status indicators */
+.trade-status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.trade-status-indicator.active {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.trade-status-indicator.win {
+  background: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.trade-status-indicator.loss {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* Loading states for trade operations */
+.trade-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--bg-card);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin: 1rem 0;
+}
+
+.trade-loading-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border);
+  border-top: 2px solid var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Error states for trade operations */
+.trade-error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  padding: 1rem;
+  border-radius: 8px;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+
+.trade-error .error-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.trade-error .error-message {
+  opacity: 0.8;
+}
+
+/* Success states for trade operations */
+.trade-success {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+  padding: 1rem;
+  border-radius: 8px;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+
+.trade-success .success-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.trade-success .success-message {
+  opacity: 0.8;
+}

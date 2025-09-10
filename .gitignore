@@ -1,0 +1,39 @@
+# Fund Protection - Never commit these files
+FUND_PROTECTION_GUIDE.md
+backup_*.txt
+*.backup
+
+# Platform Wallet (unused)
+contracts/platform_wallet/
+
+# Build artifacts
+target/
+**/*.wasm
+**/*.d
+
+# Node modules
+node_modules/
+frontend/node_modules/
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+*.tmp
+*.temp
